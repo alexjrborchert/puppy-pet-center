@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puppy Pet Center | Pet Shop em Cascavel - PR</title>
+<meta name="description" content="Puppy Pet Center: banho, tosa, rações e acessórios no Centro de Cascavel - PR. Agende pelo WhatsApp.">
+<meta property="og:title" content="Puppy Pet Center | Pet Shop em Cascavel">
+<meta property="og:description" content="Banho, tosa e tudo pro seu pet, com carinho de verdade. Centro de Cascavel - PR.">
+<meta name="theme-color" content="#FF7A45">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF7EC; --cream-2:#FFEFD9; --ink:#1F2A3D; --ink-soft:#4A5568;
+  --orange:#FF7A45; --orange-d:#E9602B; --yellow:#FFC24B; --mint:#7ED3B2;
+  --pink:#FF9EB5; --sky:#8EC5FF; --white:#fff;
+  --radius:28px; --shadow:0 20px 50px -20px rgba(31,42,61,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Fredoka',sans-serif;line-height:1.1;font-weight:600}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.container{width:min(1180px,92%);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-d);background:#fff;padding:8px 16px;border-radius:99px;box-shadow:0 6px 18px -10px rgba(0,0,0,.25)}
+.section{padding:110px 0;position:relative}
+.section-head{text-align:center;max-width:680px;margin:0 auto 60px}
+.section-head h2{font-size:clamp(2.2rem,4.5vw,3.4rem);margin:18px 0 14px}
+.section-head p{color:var(--ink-soft);font-size:1.1rem}
+.hl{position:relative;white-space:nowrap;color:var(--orange)}
+.hl::after{content:"";position:absolute;left:-4px;right:-4px;bottom:4px;height:.32em;background:var(--yellow);opacity:.55;border-radius:8px;z-index:-1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1rem;padding:16px 28px;border-radius:99px;border:0;cursor:pointer;transition:transform .2s, box-shadow .2s, background .2s;font-family:inherit}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 12px 24px -10px rgba(255,122,69,.8)}
+.btn-primary:hover{background:var(--orange-d);transform:translateY(-3px)}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
+.btn-ghost:hover{transform:translateY(-3px)}
+.btn svg{width:20px;height:20px}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s, box-shadow .3s, padding .3s;padding:20px 0}
+header.scrolled{background:rgba(255,247,236,.9);backdrop-filter:blur(12px);box-shadow:0 8px 30px -18px rgba(0,0,0,.3);padding:12px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Fredoka';font-weight:700;font-size:1.6rem}
+.logo-badge{width:46px;height:46px;border-radius:14px;background:var(--orange);display:grid;place-items:center;transform:rotate(-8deg);box-shadow:0 8px 18px -8px rgba(255,122,69,.9)}
+.logo-badge svg{width:28px;fill:#fff}
+.logo small{display:block;font-family:'Nunito';font-size:.7rem;font-weight:800;letter-spacing:.2em;color:var(--orange-d);margin-top:-4px}
+.nav-links{display:flex;gap:30px;font-weight:700}
+.nav-links a{position:relative;padding:6px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:3px;border-radius:3px;background:var(--orange);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+.menu-btn{display:none;background:#fff;border:0;width:46px;height:46px;border-radius:14px;cursor:pointer;box-shadow:0 6px 16px -10px rgba(0,0,0,.4)}
+.menu-btn span{display:block;width:20px;height:2.5px;background:var(--ink);margin:4px auto;border-radius:2px;transition:.3s}
+
+/* hero */
+.hero{padding:160px 0 90px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,6.2vw,5.2rem);margin:22px 0 22px;letter-spacing:-.01em}
+.hero p.lead{font-size:1.2rem;color:var(--ink-soft);max-width:520px;margin-bottom:34px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-trust{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+.hero-trust div{display:flex;align-items:center;gap:12px;font-weight:700;font-size:.95rem}
+.hero-trust .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;background:#fff;box-shadow:0 8px 18px -12px rgba(0,0,0,.4)}
+.hero-art{position:relative;aspect-ratio:1/1}
+.blob{position:absolute;inset:6%;background:var(--yellow);border-radius:58% 42% 55% 45%/50% 55% 45% 50%;animation:morph 12s ease-in-out infinite}
+.blob.b2{inset:14%;background:var(--orange);opacity:.95;animation-duration:15s;animation-direction:reverse}
+@keyframes morph{0%,100%{border-radius:58% 42% 55% 45%/50% 55% 45% 50%;transform:rotate(0)}50%{border-radius:42% 58% 45% 55%/55% 45% 55% 45%;transform:rotate(8deg)}}
+.hero-dog{position:absolute;inset:10% 8% 0 8%;z-index:2;animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.float-card{position:absolute;z-index:3;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;font-weight:800;font-size:.95rem;animation:bob 6s ease-in-out infinite}
+.float-card .em{font-size:1.6rem}
+.float-card small{display:block;font-weight:600;color:var(--ink-soft);font-size:.8rem}
+.fc1{top:12%;left:-4%;animation-delay:-2s}
+.fc2{bottom:10%;right:-2%;animation-delay:-4s}
+.deco-paw{position:absolute;opacity:.08;fill:var(--ink);pointer-events:none}
+
+/* marquee */
+.marquee{background:var(--ink);color:#fff;padding:22px 0;overflow:hidden;transform:rotate(-1.5deg);margin:10px -2% 0;width:104%}
+.marquee-track{display:flex;gap:50px;width:max-content;animation:scroll 30s linear infinite;font-family:'Fredoka';font-size:1.6rem;font-weight:600}
+.marquee-track span{display:flex;align-items:center;gap:50px;white-space:nowrap}
+.marquee-track i{font-style:normal;color:var(--yellow)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* services */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.service{background:#fff;border-radius:var(--radius);padding:36px 30px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;box-shadow:0 10px 30px -22px rgba(0,0,0,.35)}
+.service:hover{transform:translateY(-10px) rotate(-.6deg);box-shadow:var(--shadow)}
+.service .icon{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:2.2rem;margin-bottom:24px;transition:transform .35s}
+.service:hover .icon{transform:rotate(-10deg) scale(1.08)}
+.service h3{font-size:1.5rem;margin-bottom:10px}
+.service p{color:var(--ink-soft)}
+.service .tag{position:absolute;top:24px;right:24px;font-size:.75rem;font-weight:800;padding:6px 12px;border-radius:99px;background:var(--cream-2);color:var(--orange-d)}
+.service::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-60px;bottom:-60px;opacity:.15;background:currentColor}
+.s-orange{color:var(--orange)} .s-orange .icon{background:#FFE3D6}
+.s-yellow{color:#E8A400} .s-yellow .icon{background:#FFF1CC}
+.s-mint{color:#3BB98A} .s-mint .icon{background:#DDF5EC}
+.s-pink{color:#F0688B} .s-pink .icon{background:#FFE2EA}
+.s-sky{color:#3D8EF0} .s-sky .icon{background:#E1EEFF}
+.s-ink{color:var(--ink)} .s-ink .icon{background:#E6E9EF}
+.service h3,.service p{color:var(--ink)} .service p{color:var(--ink-soft)}
+
+/* about / why */
+.why{background:var(--ink);color:#fff;border-radius:48px;margin:0 2%;overflow:hidden}
+.why .section-head p{color:#C5CEDB}
+.why .eyebrow{background:rgba(255,255,255,.1);color:var(--yellow);box-shadow:none}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.why-list{display:grid;gap:20px}
+.why-item{display:flex;gap:20px;padding:24px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);transition:background .3s, transform .3s}
+.why-item:hover{background:rgba(255,255,255,.1);transform:translateX(8px)}
+.why-item .n{flex:none;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:1.6rem;background:var(--orange)}
+.why-item:nth-child(2) .n{background:var(--mint)}
+.why-item:nth-child(3) .n{background:var(--yellow)}
+.why-item:nth-child(4) .n{background:var(--pink)}
+.why-item h4{font-size:1.25rem;margin-bottom:4px}
+.why-item p{color:#C5CEDB;font-size:.98rem}
+.why-art{position:relative}
+.why-art .frame{background:var(--orange);border-radius:40px;aspect-ratio:4/5;position:relative;overflow:hidden;display:grid;place-items:center}
+.why-art .frame svg{width:85%}
+.why-art .stamp{position:absolute;top:-28px;right:-20px;width:130px;height:130px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.why-art .stamp text{font-family:'Fredoka';font-weight:600;font-size:13.5px;letter-spacing:3px;fill:#fff}
+
+/* steps / booking */
+.booking-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:start}
+.steps{display:grid;gap:18px;margin-top:30px}
+.step{display:flex;gap:18px;align-items:flex-start}
+.step b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-family:'Fredoka';font-size:1.2rem}
+.step h4{font-size:1.15rem}
+.step p{color:var(--ink-soft)}
+.form-card{background:#fff;border-radius:36px;padding:40px;box-shadow:var(--shadow);position:relative}
+.form-card::before{content:"";position:absolute;inset:-14px 14px auto auto;width:90px;height:90px;border-radius:26px;background:var(--mint);z-index:-1;transform:rotate(12deg)}
+.form-card h3{font-size:1.8rem;margin-bottom:6px}
+.form-card > p{color:var(--ink-soft);margin-bottom:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border-radius:16px;border:2px solid #EFE6D8;background:var(--cream);font:inherit;color:var(--ink);transition:border .2s, background .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--orange);background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pet-pick{display:flex;gap:10px}
+.pet-pick label{flex:1;margin:0}
+.pet-pick input{position:absolute;opacity:0;pointer-events:none}
+.pet-pick span{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:16px;border:2px solid #EFE6D8;background:var(--cream);cursor:pointer;font-weight:800;transition:.2s}
+.pet-pick input:checked + span{border-color:var(--orange);background:#FFE3D6;color:var(--orange-d)}
+.form-card .btn{width:100%;justify-content:center;margin-top:8px;background:#25D366;box-shadow:0 12px 24px -10px rgba(37,211,102,.7)}
+.form-card .btn:hover{background:#1EBE5A}
+
+/* gallery / instagram */
+.insta{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.insta a{aspect-ratio:1;border-radius:24px;position:relative;overflow:hidden;display:grid;place-items:center;font-size:4rem;transition:transform .3s}
+.insta a:hover{transform:scale(1.03) rotate(-1deg)}
+.insta a::after{content:"Ver no Instagram";position:absolute;inset:0;background:rgba(31,42,61,.75);color:#fff;display:grid;place-items:center;font-weight:800;opacity:0;transition:opacity .3s}
+.insta a:hover::after{opacity:1}
+.insta a:nth-child(1){background:#FFE3D6}.insta a:nth-child(2){background:#DDF5EC}.insta a:nth-child(3){background:#FFF1CC}.insta a:nth-child(4){background:#E1EEFF}
+.insta a:nth-child(5){background:#FFE2EA}.insta a:nth-child(6){background:#FFF1CC}.insta a:nth-child(7){background:#FFE3D6}.insta a:nth-child(8){background:#DDF5EC}
+.insta-cta{text-align:center;margin-top:40px}
+.btn-insta{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff;box-shadow:0 12px 24px -10px rgba(221,42,123,.6)}
+.btn-insta:hover{transform:translateY(-3px)}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:14px}
+.faq details{background:#fff;border-radius:22px;padding:6px 26px;box-shadow:0 10px 30px -24px rgba(0,0,0,.4);transition:background .3s}
+.faq details[open]{background:#fff}
+.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:800;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;background:var(--cream-2);display:grid;place-items:center;font-size:1.4rem;color:var(--orange-d);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--orange);color:#fff}
+.faq details p{padding:0 0 20px;color:var(--ink-soft)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:stretch}
+.contact-card{background:var(--orange);color:#fff;border-radius:36px;padding:44px;position:relative;overflow:hidden}
+.contact-card h3{font-size:2.2rem;margin-bottom:24px}
+.c-line{display:flex;gap:16px;margin-bottom:22px;align-items:flex-start}
+.c-line .ic{flex:none;width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.3rem}
+.c-line small{display:block;opacity:.85;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+.c-line strong{font-size:1.1rem}
+.contact-card .btn{background:#fff;color:var(--orange-d);margin-top:10px}
+.contact-card .deco{position:absolute;right:-40px;bottom:-40px;width:200px;opacity:.15;fill:#fff}
+.map{border-radius:36px;overflow:hidden;min-height:420px;box-shadow:var(--shadow);background:#eee}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+
+/* footer */
+footer{background:var(--ink);color:#C5CEDB;padding:70px 0 30px;margin-top:110px;border-radius:48px 48px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:50px}
+footer .logo{color:#fff}
+footer h4{color:#fff;font-size:1.15rem;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer a:hover{color:var(--yellow)}
+.socials{display:flex;gap:12px;margin-top:20px}
+.socials a{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:background .2s}
+.socials a:hover{background:var(--orange)}
+.socials svg{width:20px;fill:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.1);padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.9rem}
+
+/* whatsapp float */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:64px;height:64px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.8);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:34px;fill:#fff}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;animation:pulse 2.2s infinite;z-index:-1}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* paw trail */
+.paw-trail{position:fixed;pointer-events:none;z-index:40;width:18px;height:18px;fill:var(--orange);opacity:.5;animation:fade 1.2s forwards}
+@keyframes fade{to{opacity:0;transform:scale(.4)}}
+
+@media (max-width:980px){
+  .hero-grid,.why-grid,.booking-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-art{max-width:480px;margin:0 auto;width:100%}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .insta{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr}
+  .why-art{max-width:420px;margin:0 auto}
+  .nav-links{position:fixed;inset:76px 4% auto 4%;flex-direction:column;background:#fff;padding:24px;border-radius:24px;box-shadow:var(--shadow);gap:8px;transform:translateY(-20px);opacity:0;pointer-events:none;transition:.3s}
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+  .menu-btn{display:block}
+  .nav .btn-primary{display:none}
+}
+@media (max-width:620px){
+  .services-grid{grid-template-columns:1fr}
+  .section{padding:80px 0}
+  .row{grid-template-columns:1fr}
+  .form-card,.contact-card{padding:30px 24px}
+  .fc1{left:0}.fc2{right:0}
+  .why{border-radius:32px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Pegada (reutilizável) -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="paw" viewBox="0 0 64 64"><ellipse cx="16" cy="22" rx="7" ry="9"/><ellipse cx="29" cy="12" rx="7" ry="9"/><ellipse cx="44" cy="14" rx="7" ry="9"/><ellipse cx="54" cy="28" rx="6.5" ry="8.5"/><path d="M33 30c-9 0-19 12-19 21 0 6 5 9 10 8 4-1 6-3 9-3s5 2 9 3c5 1 10-2 10-8 0-9-10-21-19-21z"/></symbol>
+  <symbol id="wa" viewBox="0 0 32 32"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.95 12.95 0 0 0 16.04 29C23.2 29 29.03 23.18 29.03 16S23.2 3 16.04 3zm0 23.7c-2.02 0-4-.54-5.72-1.57l-.41-.24-3.97 1.04 1.06-3.86-.27-.4A10.66 10.66 0 0 1 5.36 16c0-5.89 4.79-10.68 10.68-10.68S26.7 10.11 26.7 16s-4.78 10.7-10.66 10.7zm5.86-8c-.32-.16-1.9-.94-2.19-1.04-.3-.11-.51-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.09 1.3 3.3.16.21 2.25 3.43 5.45 4.81.76.33 1.35.52 1.81.67.76.24 1.46.21 2 .13.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></symbol>
+</svg>
+
+<header id="top">
+  <div class="container nav">
+    <a href="#" class="logo" aria-label="Puppy Pet Center - início">
+      <span class="logo-badge"><svg viewBox="0 0 64 64"><use href="#paw"/></svg></span>
+      <span>Puppy<small>PET CENTER</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Por que a Puppy</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="#agendar" class="btn btn-primary">Agendar banho</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="deco-paw" style="width:120px;top:120px;left:3%;transform:rotate(-20deg)"><use href="#paw"/></svg>
+  <svg class="deco-paw" style="width:80px;bottom:60px;left:42%;transform:rotate(25deg)"><use href="#paw"/></svg>
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow reveal">🐾 Pet shop no Centro de Cascavel</span>
+      <h1 class="reveal d1">Seu pet <span class="hl">cheiroso</span>, feliz e muito bem cuidado.</h1>
+      <p class="lead reveal d2">Banho, tosa e tudo o que o seu melhor amigo precisa, feito com paciência e carinho de verdade. Aqui cada focinho é tratado como se fosse da família.</p>
+      <div class="hero-ctas reveal d3">
+        <a href="#agendar" class="btn btn-primary">Agendar agora
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#servicos" class="btn btn-ghost">Ver serviços</a>
+      </div>
+      <div class="hero-trust reveal d3">
+        <div><span class="ic">🛁</span>Banho & tosa<br>caprichados</div>
+        <div><span class="ic">💛</span>Atendimento<br>com carinho</div>
+        <div><span class="ic">⭐</span>Nota 5,0<br>no Google</div>
+      </div>
+    </div>
+
+    <div class="hero-art reveal d2">
+      <div class="blob"></div>
+      <div class="blob b2"></div>
+      <!-- Ilustração do cachorrinho -->
+      <svg class="hero-dog" viewBox="0 0 400 420" aria-hidden="true">
+        <ellipse cx="200" cy="400" rx="120" ry="14" fill="#1F2A3D" opacity=".15"/>
+        <!-- corpo -->
+        <path d="M110 300c0-60 40-95 90-95s90 35 90 95v70c0 18-14 30-30 30H140c-16 0-30-12-30-30z" fill="#F6D9B0"/>
+        <path d="M160 260c10 30 70 30 80 0 10 20 10 60-40 70-50-10-50-50-40-70z" fill="#FFF7EC"/>
+        <!-- patas -->
+        <rect x="140" y="355" width="44" height="48" rx="22" fill="#F6D9B0"/>
+        <rect x="216" y="355" width="44" height="48" rx="22" fill="#F6D9B0"/>
+        <path d="M150 395h24M226 395h24" stroke="#D9B385" stroke-width="3" stroke-linecap="round"/>
+        <!-- coleira -->
+        <path d="M135 232c40 24 90 24 130 0l6 22c-45 26-97 26-142 0z" fill="#FF7A45"/>
+        <circle cx="200" cy="262" r="15" fill="#FFC24B"/><circle cx="200" cy="262" r="6" fill="#E8A400"/>
+        <!-- orelhas -->
+        <path d="M95 110c-30 10-45 80-20 120 12 20 40 8 45-20 8-40 5-110-25-100z" fill="#B97A4A"/>
+        <path d="M305 110c30 10 45 80 20 120-12 20-40 8-45-20-8-40-5-110 25-100z" fill="#B97A4A"/>
+        <!-- cabeça -->
+        <ellipse cx="200" cy="150" rx="105" ry="98" fill="#F6D9B0"/>
+        <path d="M200 52c-30 0-40 30-40 50 0 15 18 25 40 25s40-10 40-25c0-20-10-50-40-50z" fill="#E7BE8A"/>
+        <!-- mancha olho -->
+        <ellipse cx="248" cy="140" rx="34" ry="30" fill="#E7BE8A"/>
+        <!-- olhos -->
+        <g class="eyes">
+          <ellipse cx="160" cy="145" rx="14" ry="17" fill="#1F2A3D"/><circle cx="165" cy="139" r="5" fill="#fff"/>
+          <ellipse cx="242" cy="145" rx="14" ry="17" fill="#1F2A3D"/><circle cx="247" cy="139" r="5" fill="#fff"/>
+        </g>
+        <!-- bochechas -->
+        <ellipse cx="135" cy="185" rx="16" ry="9" fill="#FF9EB5" opacity=".6"/>
+        <ellipse cx="265" cy="185" rx="16" ry="9" fill="#FF9EB5" opacity=".6"/>
+        <!-- focinho -->
+        <ellipse cx="200" cy="195" rx="48" ry="36" fill="#FFF7EC"/>
+        <path d="M184 178c0-8 32-8 32 0 0 9-9 15-16 15s-16-6-16-15z" fill="#1F2A3D"/>
+        <path d="M200 193v10M200 203c-6 8-16 8-20 2M200 203c6 8 16 8 20 2" stroke="#1F2A3D" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M190 210c0 18 20 18 20 0z" fill="#FF7A9A"/>
+        <!-- laço -->
+        <g transform="translate(200 62)"><path d="M0 0l-34-18c-6 14-6 22 0 36z" fill="#7ED3B2"/><path d="M0 0l34-18c6 14 6 22 0 36z" fill="#7ED3B2"/><circle r="10" fill="#3BB98A"/></g>
+        <!-- bolhas -->
+        <circle cx="330" cy="60" r="16" fill="#fff" opacity=".8"/><circle cx="358" cy="100" r="9" fill="#fff" opacity=".7"/><circle cx="60" cy="70" r="12" fill="#fff" opacity=".75"/><circle cx="40" cy="110" r="6" fill="#fff" opacity=".7"/>
+      </svg>
+      <div class="float-card fc1"><span class="em">🛁</span><div>Banho quentinho<small>com produtos pet</small></div></div>
+      <div class="float-card fc2"><span class="em">✂️</span><div>Tosa no capricho<small>do jeitinho que você pediu</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Banho <i>✦</i> Tosa <i>✦</i> Hidratação <i>✦</i> Rações <i>✦</i> Petiscos <i>✦</i> Acessórios <i>✦</i> Carinho de sobra <i>✦</i></span>
+    <span>Banho <i>✦</i> Tosa <i>✦</i> Hidratação <i>✦</i> Rações <i>✦</i> Petiscos <i>✦</i> Acessórios <i>✦</i> Carinho de sobra <i>✦</i></span>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section class="section" id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">✨ O que fazemos</span>
+      <h2>Tudo pro seu pet <span class="hl">num só lugar</span></h2>
+      <p>Do banho cheiroso à ração favorita: cuidamos do seu companheiro com atenção a cada detalhe.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service s-orange reveal"><span class="tag">Mais pedido</span><div class="icon">🛁</div><h3>Banho</h3><p>Shampoo e condicionador próprios para pets, secagem cuidadosa, limpeza de ouvidos e aquele perfuminho.</p></article>
+      <article class="service s-yellow reveal d1"><div class="icon">✂️</div><h3>Tosa</h3><p>Tosa higiênica, na máquina ou na tesoura, respeitando o padrão da raça ou o estilo que você preferir.</p></article>
+      <article class="service s-mint reveal d2"><div class="icon">💧</div><h3>Hidratação</h3><p>Tratamento para pelagem macia, brilhante e sem nós. Ideal para pelos longos e peles sensíveis.</p></article>
+      <article class="service s-pink reveal"><div class="icon">🦴</div><h3>Rações & petiscos</h3><p>Marcas de confiança para cães e gatos de todas as idades, além de petiscos que eles amam.</p></article>
+      <article class="service s-sky reveal d1"><div class="icon">🎾</div><h3>Acessórios</h3><p>Coleiras, guias, caminhas, brinquedos e roupinhas para deixar o dia a dia mais gostoso.</p></article>
+      <article class="service s-ink reveal d2"><div class="icon">💊</div><h3>Higiene & cuidados</h3><p>Antipulgas, produtos de higiene e tudo o que ajuda a manter seu pet saudável em casa.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE -->
+<section class="section why" id="sobre">
+  <div class="container why-grid">
+    <div class="why-art reveal">
+      <div class="frame">
+        <!-- Ilustração gatinho -->
+        <svg viewBox="0 0 300 360" aria-hidden="true">
+          <ellipse cx="150" cy="340" rx="90" ry="10" fill="#1F2A3D" opacity=".2"/>
+          <path d="M235 300c40-10 50-70 20-80" stroke="#8E8E9E" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <path d="M80 330c-10-80 10-150 70-150s80 70 70 150z" fill="#A9AABB"/>
+          <path d="M120 330c-5-50 5-90 30-90s35 40 30 90z" fill="#fff"/>
+          <path d="M70 70l20 70 50-30zM230 70l-20 70-50-30z" fill="#A9AABB"/>
+          <path d="M82 92l12 38 26-16zM218 92l-12 38-26-16z" fill="#FF9EB5"/>
+          <ellipse cx="150" cy="150" rx="88" ry="76" fill="#A9AABB"/>
+          <path d="M150 74c-12 0-16 20-16 30 6 4 26 4 32 0 0-10-4-30-16-30z" fill="#8E8E9E"/>
+          <ellipse cx="118" cy="148" rx="13" ry="16" fill="#1F2A3D"/><circle cx="122" cy="142" r="4.5" fill="#fff"/>
+          <ellipse cx="182" cy="148" rx="13" ry="16" fill="#1F2A3D"/><circle cx="186" cy="142" r="4.5" fill="#fff"/>
+          <path d="M142 176h16l-8 9z" fill="#FF7A9A"/>
+          <path d="M150 185c-4 8-14 8-16 2M150 185c4 8 14 8 16 2" stroke="#1F2A3D" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M95 178l-40-6M95 188l-40 6M205 178l40-6M205 188l40 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="100" cy="190" rx="12" ry="7" fill="#FF9EB5" opacity=".6"/><ellipse cx="200" cy="190" rx="12" ry="7" fill="#FF9EB5" opacity=".6"/>
+          <circle cx="40" cy="60" r="10" fill="#FFC24B"/><circle cx="260" cy="40" r="6" fill="#FFC24B"/>
+        </svg>
+      </div>
+      <svg class="stamp" viewBox="0 0 130 130" aria-hidden="true">
+        <circle cx="65" cy="65" r="60" fill="#FFC24B"/>
+        <defs><path id="circ" d="M65,65 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+        <text fill="#1F2A3D"><textPath href="#circ" style="fill:#1F2A3D">• FEITO COM AMOR • PUPPY PET CENTER </textPath></text>
+        <text x="65" y="76" text-anchor="middle" font-size="30" style="letter-spacing:0">🐾</text>
+      </svg>
+    </div>
+    <div>
+      <div class="section-head reveal" style="text-align:left;margin:0 0 36px">
+        <span class="eyebrow">💛 Por que a Puppy</span>
+        <h2>Cuidado de pet shop de bairro, <span style="color:var(--yellow)">com padrão de primeira</span></h2>
+        <p>A gente sabe que deixar o seu pet com alguém exige confiança. Por isso cada atendimento é feito com calma, higiene e muito carinho.</p>
+      </div>
+      <div class="why-list">
+        <div class="why-item reveal"><span class="n">🤲</span><div><h4>Manuseio gentil</h4><p>Respeitamos o tempo do seu pet, sem pressa e sem estresse, principalmente para os mais medrosos.</p></div></div>
+        <div class="why-item reveal d1"><span class="n">🧼</span><div><h4>Higiene impecável</h4><p>Ambiente limpo e materiais higienizados a cada atendimento.</p></div></div>
+        <div class="why-item reveal d2"><span class="n">📲</span><div><h4>Agendamento fácil</h4><p>Marque tudo pelo WhatsApp em poucos minutos, sem complicação.</p></div></div>
+        <div class="why-item reveal d3"><span class="n">📍</span><div><h4>No Centro, com acesso fácil</h4><p>Na Marechal Floriano, esquina com a Natal, com entrada acessível para cadeirantes.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAR -->
+<section class="section" id="agendar">
+  <div class="container booking-grid">
+    <div class="reveal">
+      <span class="eyebrow">📅 Agendamento</span>
+      <h2 style="font-size:clamp(2.2rem,4.5vw,3.4rem);margin:18px 0 14px">Marque o horário do seu pet em <span class="hl">1 minuto</span></h2>
+      <p style="color:var(--ink-soft);font-size:1.1rem">Preencha os dados ao lado e a mensagem já vai prontinha para o nosso WhatsApp. É só enviar!</p>
+      <div class="steps">
+        <div class="step"><b>1</b><div><h4>Conte sobre o seu pet</h4><p>Nome, porte e o serviço que você deseja.</p></div></div>
+        <div class="step"><b>2</b><div><h4>Escolha o melhor dia</h4><p>Indique uma data e um período de preferência.</p></div></div>
+        <div class="step"><b>3</b><div><h4>Confirmamos pelo WhatsApp</h4><p>Respondemos com o horário disponível e o valor.</p></div></div>
+      </div>
+    </div>
+
+    <form class="form-card reveal d1" id="bookForm">
+      <h3>Agendar atendimento 🐶</h3>
+      <p>Respondemos o mais rápido possível no horário de funcionamento.</p>
+      <div class="field">
+        <label>Seu pet é</label>
+        <div class="pet-pick">
+          <label><input type="radio" name="tipo" value="Cachorro" checked><span>🐶 Cachorro</span></label>
+          <label><input type="radio" name="tipo" value="Gato"><span>🐱 Gato</span></label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="tutor">Seu nome</label><input id="tutor" required placeholder="Ex.: Ana"></div>
+        <div class="field"><label for="pet">Nome do pet</label><input id="pet" required placeholder="Ex.: Thor"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="porte">Porte</label>
+          <select id="porte"><option>Pequeno</option><option>Médio</option><option>Grande</option></select></div>
+        <div class="field"><label for="servico">Serviço</label>
+          <select id="servico"><option>Banho</option><option>Banho e tosa</option><option>Tosa higiênica</option><option>Hidratação</option><option>Outro</option></select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="data">Data preferida</label><input type="date" id="data"></div>
+        <div class="field"><label for="periodo">Período</label>
+          <select id="periodo"><option>Manhã</option><option>Tarde</option><option>Tanto faz</option></select></div>
+      </div>
+      <div class="field"><label for="obs">Observações (opcional)</label><textarea id="obs" rows="2" placeholder="Ex.: ele é medroso com secador"></textarea></div>
+      <button class="btn" type="submit"><svg viewBox="0 0 32 32" style="fill:#fff"><use href="#wa"/></svg>Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">📸 @puppycascavel</span>
+      <h2>Nossos clientes <span class="hl">mais fofos</span></h2>
+      <p>Acompanhe o antes e depois, novidades e promoções no nosso Instagram.</p>
+    </div>
+    <!-- Dica: troque os emojis por fotos reais do Instagram: <a href="..."><img src="foto1.jpg" alt=""></a> -->
+    <div class="insta reveal">
+      <a href="https://www.instagram.com/puppycascavel/" target="_blank" rel="noopener">🐕</a>
+      <a href="https://www.instagram.com/puppycascavel/" target="_blank" rel="noopener">🐈</a>
+      <a href="https://www.instagram.com/puppycascavel/" target="_blank" rel="noopener">🐩</a>
+      <a href="https://www.instagram.com/puppycascavel/" target="_blank" rel="noopener">🦮</a>
+      <a href="https://www.instagram.com/puppycascavel/" target="_blank" rel="noopener">😻</a>
+      <a href="https://www.instagram.com/puppycascavel/" target="_blank" rel="noopener">🐶</a>
+      <a href="https://www.instagram.com/puppycascavel/" target="_blank" rel="noopener">🛁</a>
+      <a href="https://www.instagram.com/puppycascavel/" target="_blank" rel="noopener">🎀</a>
+    </div>
+    <div class="insta-cta reveal"><a class="btn btn-insta" href="https://www.instagram.com/puppycascavel/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:#fff"><use href="#ig"/></svg>Seguir @puppycascavel</a></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="duvidas" style="padding-top:20px">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">❓ Dúvidas frequentes</span>
+      <h2>Ficou com <span class="hl">alguma dúvida?</span></h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Preciso agendar o banho ou posso chegar direto?</summary><p>Recomendamos sempre agendar pelo WhatsApp: assim garantimos um horário só para o seu pet e você não precisa esperar.</p></details>
+      <details class="reveal"><summary>Quanto tempo leva o banho e tosa?</summary><p>Depende do porte e da pelagem. Na hora do agendamento já te informamos uma previsão e avisamos quando o seu pet estiver prontinho.</p></details>
+      <details class="reveal"><summary>Meu pet é medroso ou agitado. Vocês atendem?</summary><p>Sim! Trabalhamos com calma e respeitando o tempo de cada um. Conte pra gente nas observações do agendamento para prepararmos tudo.</p></details>
+      <details class="reveal"><summary>Vocês atendem gatos?</summary><p>Fale com a gente pelo WhatsApp para confirmarmos os serviços disponíveis para gatinhos.</p></details>
+      <details class="reveal"><summary>Quais formas de pagamento vocês aceitam?</summary><p>Consulte pelo WhatsApp as formas de pagamento disponíveis.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section" id="contato" style="padding-top:20px">
+  <div class="container contact-grid">
+    <div class="contact-card reveal">
+      <h3>Vem visitar a gente! 🐾</h3>
+      <div class="c-line"><span class="ic">📍</span><div><small>Endereço</small><strong>R. Marechal Floriano, 3683<br>esquina com a R. Natal · Centro, Cascavel - PR</strong></div></div>
+      <div class="c-line"><span class="ic">📞</span><div><small>Telefone / WhatsApp</small><strong>(45) 99148-1774</strong></div></div>
+      <div class="c-line"><span class="ic">🕘</span><div><small>Horário</small><strong>Consulte nossos horários<br>pelo WhatsApp</strong></div></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn js-wa" href="#"><svg viewBox="0 0 32 32" style="fill:#FF7A45"><use href="#wa"/></svg>Chamar no WhatsApp</a><a class="btn" href="https://share.google/OuWU3OW9n3EkssKMV" target="_blank" rel="noopener" style="background:rgba(255,255,255,.18);color:#fff">⭐ Avaliações no Google</a></div>
+      <svg class="deco"><use href="#paw"/></svg>
+    </div>
+    <div class="map reveal d1">
+      <iframe title="Mapa Puppy Pet Center" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Puppy%20Pet%20Center%2C%20R.%20Mal.%20Floriano%2C%203683%20-%20Centro%2C%20Cascavel%20-%20PR&ll=-24.9477075,-53.4723765&z=17&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo"><span class="logo-badge"><svg viewBox="0 0 64 64"><use href="#paw"/></svg></span><span>Puppy<small>PET CENTER</small></span></a>
+        <p style="margin-top:16px;max-width:340px">Banho, tosa e tudo pro seu pet no Centro de Cascavel, com carinho de verdade.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/puppycascavel/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#ig"/></svg></a>
+          <a href="#" class="js-wa" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Navegue</h4><ul><li><a href="#servicos">Serviços</a></li><li><a href="#sobre">Por que a Puppy</a></li><li><a href="#agendar">Agendar</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li>R. Marechal Floriano, 3683</li><li>Esquina com a R. Natal · Centro</li><li>Cascavel - PR, 85810-220</li><li>(45) 99148-1774</li></ul></div>
+    </div>
+    <div class="copy"><span>© <span id="year"></span> Puppy Pet Center. Todos os direitos reservados.</span><span>Feito com 🧡 para os pets de Cascavel</span></div>
+  </div>
+</footer>
+
+<a href="#" class="wa-float js-wa" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></a>
+
+<script>
+// ====== CONFIGURAÇÃO: troque aqui o número do WhatsApp (DDI + DDD + número, só dígitos) ======
+const WHATSAPP = "5545991481774";
+const waLink = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+
+document.querySelectorAll('.js-wa').forEach(a=>{
+  a.href = waLink("Olá, Puppy! 🐾 Vim pelo site e gostaria de mais informações.");
+  a.target = "_blank"; a.rel = "noopener";
+});
+
+document.getElementById('bookForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const tipo = document.querySelector('input[name=tipo]:checked').value;
+  const d = v('data') ? new Date(v('data')+'T12:00').toLocaleDateString('pt-BR') : 'a combinar';
+  let msg = `Olá, Puppy! 🐾 Gostaria de agendar um atendimento:\n\n`+
+    `👤 Tutor(a): ${v('tutor')}\n🐾 Pet: ${v('pet')} (${tipo}, porte ${v('porte').toLowerCase()})\n`+
+    `✨ Serviço: ${v('servico')}\n📅 Data: ${d} - ${v('periodo')}`;
+  if (v('obs')) msg += `\n📝 Obs.: ${v('obs')}`;
+  window.open(waLink(msg), '_blank');
+});
+
+// data mínima = hoje
+const dt = document.getElementById('data');
+dt.min = new Date().toISOString().split('T')[0];
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// header ao rolar
+const header = document.getElementById('top');
+addEventListener('scroll', ()=> header.classList.toggle('scrolled', scrollY > 30), {passive:true});
+
+// menu mobile
+const links = document.getElementById('navLinks');
+document.getElementById('menuBtn').onclick = ()=> links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=> a.onclick = ()=> links.classList.remove('open'));
+
+// animação ao aparecer
+const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// rastro de patinhas (desktop)
+if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let last = 0, flip = false;
+  addEventListener('mousemove', e=>{
+    const now = Date.now(); if (now - last < 140) return; last = now; flip = !flip;
+    const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 64 64'); s.classList.add('paw-trail');
+    s.innerHTML = '<use href="#paw"/>';
+    s.style.left = (e.clientX - 9 + (flip?10:-10)) + 'px';
+    s.style.top = (e.clientY + 14) + 'px';
+    document.body.appendChild(s); setTimeout(()=>s.remove(), 1200);
+  });
+}
+</script>
+</body>
+</html>
